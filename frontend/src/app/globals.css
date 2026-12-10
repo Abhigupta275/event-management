@@ -1,0 +1,201 @@
+:root {
+  --bg: #f3efe6;
+  --paper: #fffdf8;
+  --ink: #1d1915;
+  --muted: #645c53;
+  --line: #e3d9cc;
+  --accent: #1d6b56;
+  --accent-dark: #145445;
+  --danger: #9d2c2c;
+  --shadow: 0 1px 2px rgba(40, 30, 15, 0.04);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+
+a { color: var(--accent-dark); }
+
+h1, h2, h3, p { margin-top: 0; }
+
+h1 {
+  font-size: 2rem;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  margin-bottom: 8px;
+}
+
+h2 { font-size: 1.35rem; margin: 28px 0 12px; }
+
+.site-header {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner, .wrap {
+  width: min(960px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 0;
+}
+
+.brand {
+  color: var(--ink);
+  font-weight: 750;
+  text-decoration: none;
+  letter-spacing: -0.03em;
+}
+
+.nav {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.nav a { text-decoration: none; }
+
+.wrap { padding: 28px 0 64px; }
+
+.lead { color: var(--muted); margin-bottom: 20px; }
+
+.stack, .grid, .form { display: grid; gap: 12px; }
+
+.form { gap: 14px; max-width: 720px; }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.card, .notice, .account {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+.card { padding: 16px 18px; }
+
+.card h2, .card h3 { margin-bottom: 8px; }
+
+.card h2 { font-size: 1.25rem; margin-top: 0; }
+
+.muted { color: var(--muted); }
+
+.prewrap { white-space: pre-wrap; }
+
+.clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+label { display: grid; gap: 6px; font-size: 0.92rem; font-weight: 650; }
+
+input, textarea, select {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 10px;
+}
+
+textarea { min-height: 120px; resize: vertical; }
+
+button, .button {
+  appearance: none;
+  background: var(--accent);
+  color: white;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font: inherit;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+button.secondary, .button.secondary, a.secondary {
+  background: transparent;
+  color: var(--ink);
+  border-color: #cfc3b2;
+}
+
+button.danger {
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+.badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eee6da;
+  color: #5c5348;
+}
+
+.badge.published { background: #d9f0e8; color: var(--accent-dark); }
+.badge.canceled { background: #f8dcdc; color: var(--danger); }
+
+.notice { padding: 12px 14px; }
+.notice.error { background: #fdeeee; border-color: #f0c8c8; color: var(--danger); }
+.notice.success { background: #e7f5ef; border-color: #b7dfd2; color: var(--accent-dark); }
+
+.accounts { display: grid; gap: 8px; margin-top: 20px; }
+.account {
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.people { list-style: none; padding: 0; margin: 0; }
+.people li {
+  display: grid;
+  gap: 2px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+
+.meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  .header-inner { flex-direction: column; align-items: flex-start; }
+  .nav { justify-content: flex-start; }
+  .form-row { grid-template-columns: 1fr; }
+  .account { align-items: flex-start; flex-direction: column; }
+  h1 { font-size: 1.7rem; }
+}
