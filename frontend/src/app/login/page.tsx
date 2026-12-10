@@ -49,7 +49,8 @@ function LoginForm() {
   }
 
   return (
-    <>
+    <div className="panel">
+      <p className="eyebrow">Demo access</p>
       <h1>Sign in</h1>
       <p className="lead">Use a seeded demo account. Every demo password is password123.</p>
       <form className="form" onSubmit={onSubmit}>
@@ -93,7 +94,7 @@ function LoginForm() {
       <p style={{ marginTop: 16 }}>
         <Link href="/">Back to events</Link>
       </p>
-    </>
+    </div>
   );
 }
 

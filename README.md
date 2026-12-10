@@ -34,6 +34,8 @@ npm run dev
 
 Open http://localhost:3000.
 
+How the project was put together, file by file, is in [DEVELOPMENT.md](DEVELOPMENT.md).
+
 `npm run db:setup` creates `event_management` and `event_management_test`, applies the schema, and inserts the demo accounts. It also adds one published event and one draft event for Alex when Alex has no events yet.
 
 ## Demo accounts

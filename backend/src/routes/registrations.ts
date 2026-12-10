@@ -1,8 +1,8 @@
 import type { Request, Response } from 'express';
 import { Router } from 'express';
 import { requireAuth, requireRole } from '../auth';
-import { query, withTransaction } from '../db';
-import { getEvent, toEventDto } from '../events';
+import { withTransaction } from '../db';
+import { listAttendeeRegistrations, toEventDto } from '../events';
 import { asyncHandler, HttpError } from '../http';
 import { requireUuid } from '../validation';
 
@@ -13,33 +13,16 @@ registrationsRouter.get(
   asyncHandler(requireAuth),
   requireRole('attendee'),
   asyncHandler(async (req: Request, res: Response) => {
-    const result = await query<{
-      id: string;
-      status: 'active' | 'canceled';
-      registered_at: Date;
-      canceled_at: Date | null;
-      event_id: string;
-    }>(
-      `SELECT id, status, registered_at, canceled_at, event_id
-       FROM registrations
-       WHERE attendee_id = $1
-       ORDER BY registered_at DESC`,
-      [req.user!.id],
-    );
-
-    const registrations = [];
-    for (const row of result.rows) {
-      const event = await getEvent(row.event_id);
-      if (!event) continue;
-      registrations.push({
+    const rows = await listAttendeeRegistrations(req.user!.id);
+    res.json({
+      registrations: rows.map((row) => ({
         id: row.id,
         status: row.status,
-        registeredAt: new Date(row.registered_at).toISOString(),
-        canceledAt: row.canceled_at ? new Date(row.canceled_at).toISOString() : null,
-        event: toEventDto(event),
-      });
-    }
-    res.json({ registrations });
+        registeredAt: row.registeredAt.toISOString(),
+        canceledAt: row.canceledAt ? row.canceledAt.toISOString() : null,
+        event: toEventDto(row.event),
+      })),
+    });
   }),
 );
 

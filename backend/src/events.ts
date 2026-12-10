@@ -100,6 +100,65 @@ export async function getEvent(id: string, client?: PoolClient): Promise<EventRe
   return rows[0] ?? null;
 }
 
+export type AttendeeRegistrationRow = {
+  id: string;
+  status: 'active' | 'canceled';
+  registeredAt: Date;
+  canceledAt: Date | null;
+  event: EventRecord;
+};
+
+export async function listAttendeeRegistrations(attendeeId: string): Promise<AttendeeRegistrationRow[]> {
+  const result = await query<{
+    id: string;
+    status: 'active' | 'canceled';
+    registered_at: Date;
+    canceled_at: Date | null;
+    event_id: string;
+    organizer_id: string;
+    title: string;
+    description: string;
+    starts_at: Date;
+    timezone: string;
+    location: string;
+    capacity: number;
+    event_status: EventStatus;
+    active_registrations: number | string;
+  }>(
+    `SELECT r.id, r.status, r.registered_at, r.canceled_at,
+            e.id AS event_id, e.organizer_id, e.title, e.description, e.starts_at, e.timezone,
+            e.location, e.capacity, e.status AS event_status,
+            COALESCE((
+              SELECT COUNT(*)::int FROM registrations active_reg
+              WHERE active_reg.event_id = e.id AND active_reg.status = 'active'
+            ), 0) AS active_registrations
+     FROM registrations r
+     JOIN events e ON e.id = r.event_id
+     WHERE r.attendee_id = $1
+     ORDER BY r.registered_at DESC`,
+    [attendeeId],
+  );
+
+  return result.rows.map((row) => ({
+    id: row.id,
+    status: row.status,
+    registeredAt: new Date(row.registered_at),
+    canceledAt: row.canceled_at ? new Date(row.canceled_at) : null,
+    event: mapRow({
+      id: row.event_id,
+      organizer_id: row.organizer_id,
+      title: row.title,
+      description: row.description,
+      starts_at: row.starts_at,
+      timezone: row.timezone,
+      location: row.location,
+      capacity: row.capacity,
+      status: row.event_status,
+      active_registrations: row.active_registrations,
+    }),
+  }));
+}
+
 export async function getMyRegistration(eventId: string, attendeeId: string): Promise<MyRegistration | null> {
   const result = await query<{ id: string; status: 'active' | 'canceled' }>(
     `SELECT id, status

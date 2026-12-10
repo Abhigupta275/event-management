@@ -29,8 +29,11 @@ export default function HomePage() {
 
   return (
     <>
-      <h1>Upcoming events</h1>
-      <p className="lead">Published events that have not started. Drafts and canceled events stay off this list.</p>
+      <section className="hero">
+        <p className="eyebrow">This week and beyond</p>
+        <h1>Upcoming events</h1>
+        <p className="lead">Published events that have not started. Drafts and canceled events stay off this list.</p>
+      </section>
       {loading ? <p className="muted">Loading events…</p> : null}
       {!loading && error ? (
         <div className="stack">

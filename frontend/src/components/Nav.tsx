@@ -10,6 +10,7 @@ export function Nav() {
     <header className="site-header">
       <div className="header-inner">
         <Link className="brand" href="/">
+          <span className="brand-mark" aria-hidden="true">E</span>
           Event Management
         </Link>
         <nav className="nav">
